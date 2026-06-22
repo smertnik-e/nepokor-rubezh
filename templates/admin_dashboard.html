@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Непокорённый рубеж</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #f0f4f8; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #b22234; margin-bottom: 20px; }
+        .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .card h2 { margin-bottom: 15px; color: #1e3a5f; font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; }
+        .btn { display: inline-block; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; margin: 2px; }
+        .btn-danger { background: #b22234; color: white; }
+        .btn-warning { background: #eab308; color: black; }
+        .btn-primary { background: #1e3a5f; color: white; }
+        .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
+        form.inline { display: inline; }
+        input, textarea { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .section { margin-top: 20px; }
+        .section h3 { margin-bottom: 10px; }
+        .logout { float: right; background: #475569; color: white; padding: 8px 16px; border-radius: 24px; text-decoration: none; }
+        .logout:hover { background: #1e293b; }
+        .success { background: #d4edda; color: #155724; padding: 10px; border-radius: 8px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Админ-панель <a href="/admin/logout" class="logout"><i class="fas fa-sign-out-alt"></i> Выход</a></h1>
+
+    <!-- Управление направлениями -->
+    <div class="card">
+        <h2>Направления деятельности</h2>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Название</th><th>Иконка</th><th>Порядок</th><th>Активно</th><th>Действия</th></tr>
+            </thead>
+            <tbody>
+                {% for d in directions %}
+                <tr>
+                    <td>{{ d.id }}</td>
+                    <td>{{ d.title }}</td>
+                    <td><i class="{{ d.icon_class }}"></i> {{ d.icon_class }}</td>
+                    <td>{{ d.order }}</td>
+                    <td>{{ "Да" if d.is_active else "Нет" }}</td>
+                    <td>
+                        <button onclick="editDirection({{ d.id }}, '{{ d.title }}', `{{ d.description }}`, '{{ d.icon_class }}', {{ d.order }}, {{ d.is_active|lower }})" class="btn btn-warning btn-sm">✏️</button>
+                        <a href="/admin/direction/delete/{{ d.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Удалить?')">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="section">
+            <h3>➕ Добавить направление</h3>
+            <form action="/admin/direction/add" method="post">
+                <input type="text" name="title" placeholder="Название" required>
+                <textarea name="description" placeholder="Описание" required></textarea>
+                <input type="text" name="icon_class" placeholder="Класс иконки (fas fa-search-location)" required>
+                <input type="number" name="order" placeholder="Порядок (0,1,2...)" value="0">
+                <button type="submit" class="btn btn-primary">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Управление FAQ -->
+    <div class="card">
+        <h2>Часто задаваемые вопросы (FAQ)</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Вопрос</th><th>Порядок</th><th>Активно</th><th>Действия</th></tr></thead>
+            <tbody>
+                {% for f in faqs %}
+                <tr>
+                    <td>{{ f.id }}</td>
+                    <td>{{ f.question }}</td>
+                    <td>{{ f.order }}</td>
+                    <td>{{ "Да" if f.is_active else "Нет" }}</td>
+                    <td>
+                        <button onclick="editFaq({{ f.id }}, '{{ f.question }}', `{{ f.answer }}`, {{ f.order }}, {{ f.is_active|lower }})" class="btn btn-warning btn-sm">✏️</button>
+                        <a href="/admin/faq/delete/{{ f.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Удалить?')">🗑️</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="section">
+            <h3>➕ Добавить FAQ</h3>
+            <form action="/admin/faq/add" method="post">
+                <input type="text" name="question" placeholder="Вопрос" required>
+                <textarea name="answer" placeholder="Ответ" required></textarea>
+                <input type="number" name="order" placeholder="Порядок" value="0">
+                <button type="submit" class="btn btn-primary">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Заявки -->
+    <div class="card">
+        <h2>Заявки на вступление</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Имя</th><th>Телефон</th><th>Email</th><th>О себе</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.name }}</td>
+                    <td>{{ app.phone }}</td>
+                    <td>{{ app.email or '-' }}</td>
+                    <td>{{ app.about or '-' }}</td>
+                    <td>{{ app.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                    <td>{{ "Обработано" if app.is_processed else "Новая" }}</td>
+                    <td>
+                        {% if not app.is_processed %}
+                            <a href="/admin/application/process/{{ app.id }}" class="btn btn-primary btn-sm">Отметить</a>
+                        {% endif %}
+                        <a href="/admin/application/delete/{{ app.id }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Вы уверены, что хотите удалить заявку #{{ app.id }}?')">
+                           🗑️ Удалить
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function editDirection(id, title, description, icon, order, isActive) {
+        const formHtml = `
+            <div id="editModal" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000;">
+                <div style="background:white; padding:30px; border-radius:16px; width:500px;">
+                    <h3>Редактировать направление</h3>
+                    <form action="/admin/direction/edit/${id}" method="post">
+                        <input type="text" name="title" value="${title.replace(/`/g, '\\`')}" required>
+                        <textarea name="description" required>${description}</textarea>
+                        <input type="text" name="icon_class" value="${icon}" required>
+                        <input type="number" name="order" value="${order}">
+                        <label><input type="checkbox" name="is_active" ${isActive ? 'checked' : ''} value="true"> Активно</label>
+                        <div style="margin-top:15px;">
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                            <button type="button" onclick="document.getElementById('editModal').remove()" class="btn">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', formHtml);
+    }
+
+    function editFaq(id, question, answer, order, isActive) {
+        const formHtml = `
+            <div id="editModal" style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000;">
+                <div style="background:white; padding:30px; border-radius:16px; width:500px;">
+                    <h3>Редактировать FAQ</h3>
+                    <form action="/admin/faq/edit/${id}" method="post">
+                        <input type="text" name="question" value="${question.replace(/`/g, '\\`')}" required>
+                        <textarea name="answer" required>${answer}</textarea>
+                        <input type="number" name="order" value="${order}">
+                        <label><input type="checkbox" name="is_active" ${isActive ? 'checked' : ''} value="true"> Активно</label>
+                        <div style="margin-top:15px;">
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                            <button type="button" onclick="document.getElementById('editModal').remove()" class="btn">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', formHtml);
+    }
+</script>
+</body>
+</html>

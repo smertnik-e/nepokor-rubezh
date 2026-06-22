@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Непокоренный рубеж | Молодёжный патриотический клуб</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>НЕПОКОРЁННЫЙ РУБЕЖ</h1>
+                <p>Молодёжный клуб · Центр «Лигово» · Санкт-Петербург</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">О клубе</a></li>
+                <li><a href="#directions">Направления</a></li>
+                <li><a href="#faq">FAQ</a></li>  <!-- добавили ссылку на FAQ -->
+                <li><a href="#contacts">Контакты</a></li>
+                <li><a href="#join" class="btn-outline">Вступить</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero секция (без изменений) -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">Патриотическое воспитание · Поисковое движение</div>
+                <h1>Помним прошлое.<br>Строим будущее.</h1>
+                <p>Молодёжный патриотический клуб «Непокорённый рубеж» при центре «Лигово» — для тех, кто чтит историю, занимается поисковой деятельностью и готов защищать Родину.</p>
+                <div class="hero-buttons">
+                    <a href="#join" class="btn-primary">Хочу в клуб</a>
+                    <a href="#about" class="btn-secondary">Узнать больше</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- О клубе (статично, можно оставить как есть) -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>О клубе</h2>
+            <div class="section-subtitle">Кто мы и чем занимаемся</div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>«Непокорённый рубеж»</strong> — это сообщество активной молодёжи Санкт-Петербурга, действующее на базе подростково-молодёжного центра «Лигово». Мы занимаемся гражданско-патриотическим воспитанием, поисковой работой, сохранением памяти о героях Великой Отечественной войны и современных защитниках Отечества.</p>
+                    <p>Еженедельно проходят тренировки по начальной военной подготовке, управлению БПЛА, тактической медицине. Участвуем в вахтах памяти, работаем в архивах, выезжаем на места боёв. Присоединиться могут юноши и девушки от 14 до 30 лет.</p>
+                    <p>Основан клуб в сентябре 2022 года, и за это время мы провели десятки мероприятий, помогли восстановить несколько воинских захоронений и обрели настоящих друзей.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">60+</div>
+                        <div>активных участников</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div>поисковых экспедиций</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div>патриотических акций в 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Направления (теперь динамические) -->
+    <section id="directions">
+        <div class="container">
+            <h2>Наши направления</h2>
+            <div class="section-subtitle">Чем можно заняться в клубе</div>
+            <div class="directions-grid">
+                {% for direction in directions %}
+                <div class="card">
+                    <i class="{{ direction.icon_class }}"></i>
+                    <h3>{{ direction.title }}</h3>
+                    <p>{{ direction.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Новый блок FAQ (аналогично сайту-примеру) -->
+    <section id="faq">
+        <div class="container">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="section-subtitle">Ответы на популярные вопросы</div>
+            <div class="faq-grid">
+                {% for faq in faqs %}
+                <div class="faq-item">
+                    <h3>{{ faq.question }}</h3>
+                    <p>{{ faq.answer }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и форма (без изменений) -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Как нас найти</h2>
+            <div class="section-subtitle">Приходите знакомиться</div>
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Адрес:</strong><br> Санкт-Петербург, центр «Лигово»,<br> ул. Тамбасова, д.3 к.1 (вход со двора)</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div><strong>Расписание клуба:</strong><br> Вт/Чт 17:00–20:00, Сб 12:00–15:00</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email:</strong><br> rubezh@ligovo-center.ru</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-vk"></i>
+                        <div>
+                            <strong>ВКонтакте:</strong><br>
+                                <a href="https://vk.com/nepokor_rubezh" target="_blank" rel="noopener noreferrer">
+                                    vk.com/nepokor_rubezh
+                                </a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><strong>Телефон:</strong><br> +7 (812) 417-35-89</div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                    <p>📍 улица Тамбасова, 3к1 — центр «Лигово»<br> <a href="https://yandex.ru/maps/2/saint-petersburg/house/ulitsa_tambasova_3k1/Z0kYdwJmQUQFQFtjfXRyeH1nZA==/?ll=30.158556%2C59.838886&z=15.13" target="_blank">Открыть карту →</a></p>
+                </div>
+            </div>
+
+            <div id="join" class="form-card">
+                <h3>✉️ Заявка на вступление</h3>
+                <p>Оставьте контакты, и мы пригласим вас на ближайшее собрание</p>
+                {% if success %}
+                <div class="success-message">
+                    Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.
+                </div>
+                {% endif %}
+                <form action="/submit" method="post">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Номер телефона" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="E-mail">
+                    </div>
+                    <div class="form-group">
+                        <textarea name="about" rows="2" placeholder="Коротко о себе (возраст, интересы)"></textarea>
+                    </div>
+                    <button type="submit">Отправить заявку</button>
+                    <p style="font-size: 0.75rem; margin-top: 12px;">Нажимая на кнопку, вы соглашаетесь на обработку данных.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer style="text-align: center; background: #1e3a5f; color: #cbd5e1; padding: 30px 0;">
+    <div class="container" style="text-align: center; display: block;">
+        <div>© 2026 Молодёжный клуб «Непокорённый рубеж» при центре «Лигово»<br>Санкт-Петербург</div>
+    </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
